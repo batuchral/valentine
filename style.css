@@ -1,0 +1,383 @@
+/* Global Resets */
+:root {
+    --soft-pink: #ffe6ea;
+    --soft-blue: #e6f2ff;
+    --primary-color: #ff8fa3;
+    --text-color: #4a4a4a;
+    
+    --hp-dark-bg: #0a0e17;
+    --hp-glow: #ffd700;
+    --hp-accent: #7f0909;
+
+    --val-paper: #fdf6e3;
+    --val-accent: #c0392b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --------------------------------------------------
+   STAGE 1: QUIZ (Soft Pink/Blue Theme)
+   -------------------------------------------------- */
+#quiz-section {
+    background: linear-gradient(135deg, var(--soft-pink) 0%, var(--soft-blue) 100%);
+    color: var(--text-color);
+}
+
+.quiz-container {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 90%;
+    backdrop-filter: blur(10px);
+}
+
+.quiz-container h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.question {
+    margin-bottom: 1.5rem;
+}
+
+.question label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.options label {
+    display: block;
+    font-weight: 400;
+    margin: 0.3rem 0;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.options label:hover {
+    color: var(--primary-color);
+}
+
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 143, 163, 0.4);
+}
+
+.error-msg {
+    color: #e74c3c;
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------
+   STAGE 2: REVEAL (Harry Potter Theme)
+   -------------------------------------------------- */
+#reveal-section {
+    background-color: var(--hp-dark-bg);
+    position: relative;
+    overflow: hidden;
+    color: #e0e0e0; 
+    font-family: 'Cinzel', serif;
+}
+
+.hp-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 30%, #1a233a 0%, #05070a 100%);
+}
+
+/* Glowing Moon */
+.moon {
+    position: absolute;
+    top: 10%;
+    right: 15%;
+    width: 100px;
+    height: 100px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 40px 10px rgba(255, 255, 255, 0.7);
+    animation: moonPulse 4s infinite alternate;
+}
+
+@keyframes moonPulse {
+    0% { box-shadow: 0 0 40px 10px rgba(255, 255, 255, 0.6); }
+    100% { box-shadow: 0 0 60px 20px rgba(255, 255, 255, 0.8); }
+}
+
+/* Simple Castle Silhouette using CSS shapes usually tricky, 
+   using a simple CSS polygon for a "tower" look */
+.castle-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 40vh;
+    background: #000;
+    opacity: 0.8;
+    clip-path: polygon(
+        10% 100%, 10% 60%, 15% 50%, 20% 60%, 20% 100%, 
+        25% 100%, 25% 40%, 30% 20%, 35% 40%, 35% 100%,
+        40% 100%, 45% 30%, 50% 10%, 55% 30%, 60% 100%,
+        65% 100%, 65% 40%, 70% 25%, 75% 40%, 75% 100%,
+        80% 100%, 80% 60%, 85% 50%, 90% 60%, 90% 100%
+    );
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 3rem;
+    border: 2px solid var(--hp-glow);
+    border-radius: 15px;
+    box-shadow: 0 0 30px var(--hp-glow);
+}
+
+.hp-title {
+    font-family: 'Cinzel', serif;
+    color: var(--hp-glow);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px var(--hp-glow);
+}
+
+.encrypted-box {
+    margin-bottom: 2rem;
+}
+
+.code-display {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: #ffeb3b; 
+    margin: 1rem 0;
+    word-break: break-all;
+    border: 1px dashed rgba(255, 215, 0, 0.3);
+}
+
+.hp-btn {
+    background: transparent;
+    border: 1px solid var(--hp-glow);
+    color: var(--hp-glow);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    transition: all 0.3s;
+}
+
+.hp-btn:hover {
+    background: var(--hp-glow);
+    color: #000;
+}
+
+.hp-btn-large {
+    background: var(--hp-glow);
+    color: #000;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    transition: transform 0.3s;
+}
+
+.hp-btn-large:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+/* Floating Items */
+.floating-items {
+    position: absolute;
+    bottom: 20px;
+    z-index: 5;
+    font-size: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.left { left: 40px; }
+.right { right: 40px; }
+
+.float-item {
+    display: block;
+    animation: floatAnim 3s ease-in-out infinite;
+}
+
+.left .float-item:nth-child(1) { animation-delay: 0s; }
+.left .float-item:nth-child(2) { animation-delay: 1s; }
+.left .float-item:nth-child(3) { animation-delay: 2s; }
+
+.right .float-item:nth-child(1) { animation-delay: 0.5s; }
+.right .float-item:nth-child(2) { animation-delay: 1.5s; }
+.right .float-item:nth-child(3) { animation-delay: 2.5s; }
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* --------------------------------------------------
+   STAGE 3: DECRYPT (Valentine / Old Paper Theme)
+   -------------------------------------------------- */
+#decrypt-section {
+    background: #f0e6d2; /* Light beige bg */
+    background-image: radial-gradient(#e6d5b8 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.paper-container {
+    background: #fdf6e3;
+    padding: 3rem;
+    width: 90%;
+    max-width: 600px;
+    border: 1px solid #d4c5a9;
+    box-shadow: 
+        0 1px 4px rgba(0,0,0,0.05), /* Subtle shadow */
+        5px 5px 15px rgba(0,0,0,0.1), /* Harder shadow */
+        inset 0 0 40px rgba(160, 82, 45, 0.1); /* Inner aged look */
+    border-radius: 2px;
+    position: relative;
+}
+
+/* Tape effect */
+.paper-container::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 45%;
+    width: 60px;
+    height: 30px;
+    background: rgba(255,255,255,0.4);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transform: rotate(-2deg);
+}
+
+.romantic-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--val-accent);
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    font-family: 'Courier New', Courier, monospace;
+    color: #5d4037;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.input-group textarea,
+.input-group input {
+    width: 100%;
+    padding: 1rem;
+    background: #fffcf5;
+    border: 1px solid #d7ccc8;
+    border-radius: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: #3e2723;
+    font-size: 1rem;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+}
+
+.input-group textarea:focus,
+.input-group input:focus {
+    outline: none;
+    border-color: var(--val-accent);
+    background: #fff;
+}
+
+.btn-paper {
+    width: 100%;
+    padding: 1rem;
+    background: var(--val-accent);
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn-paper:hover {
+    opacity: 0.9;
+}
+
+.result-area {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px dashed #d7ccc8;
+    text-align: center;
+}
+
+.result-area h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #5d4037;
+    font-size: 2rem;
+}
+
+#final-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--val-accent);
+    margin-top: 1rem;
+    line-height: 1.4;
+}

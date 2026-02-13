@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Message</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- STAGE 1: QUIZ -->
+    <section id="quiz-section" class="active">
+        <div class="quiz-container">
+            <h1>Secret Access Quiz</h1>
+            <p>Answer correctly to proceed.</p>
+            
+            <form id="quiz-form">
+                <div class="question">
+                    <label>1. Who sings "oh a oo ay" part in the aespa supernova?</label>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="giselle"> Giselle</label>
+                        <label><input type="radio" name="q1" value="karina"> Karina</label>
+                        <label><input type="radio" name="q1" value="ningning"> Ningning</label>
+                        <label><input type="radio" name="q1" value="winter"> Winter</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>2. Which song energizes you the most when you are tired?</label>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="agust d"> Agust D - Agust D</label>
+                        <label><input type="radio" name="q2" value="drama"> Drama</label>
+                        <label><input type="radio" name="q2" value="beabadoobe"> Beabadoobe Songs</label>
+                        <label><input type="radio" name="q2" value="opera"> Opera</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>3. Paper stars or Drawing?</label>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="paper stars"> Paper Stars</label>
+                        <label><input type="radio" name="q3" value="drawing"> Drawing</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Submit Answers</button>
+            </form>
+            <p id="quiz-error" class="error-msg hidden">Incorrect answers. Please try again.</p>
+        </div>
+    </section>
+
+    <!-- STAGE 2: ENCRYPTED MESSAGE (Harry Potter Theme) -->
+    <section id="reveal-section" class="hidden">
+        <div class="hp-background">
+            <div class="moon"></div>
+            <div class="castle-silhouette"></div>
+            <div class="stars"></div>
+        </div>
+        
+        <div class="content-wrapper">
+            <h1 class="hp-title">The Secret Cipher</h1>
+            <div class="encrypted-box">
+                <p>Here is your encrypted code. Keep it safe.</p>
+                <div class="code-display" id="cipher-text">
+                    <!-- Cipher will be injected here -->
+                    JQgUUApPGwwJFwMdDU4WHE0sCxsIRURoEhkITQRSAwAHRVMLDBQ=
+                </div>
+                <button id="copy-btn" class="hp-btn">Copy Code</button>
+                <span id="copy-confirm" class="hidden">Copied!</span>
+            </div>
+            <button id="next-stage-btn" class="hp-btn-large">Proceed into the Light</button>
+        </div>
+
+        <div class="floating-items left">
+            <span class="float-item">🪄</span>
+            <span class="float-item">🍬</span>
+            <span class="float-item">⚡</span>
+        </div>
+        <div class="floating-items right">
+            <span class="float-item">🐸</span>
+            <span class="float-item">🍬</span>
+            <span class="float-item">🪄</span>
+        </div>
+    </section>
+
+    <!-- STAGE 3: DECRYPT (Valentine/Paper Theme) -->
+    <section id="decrypt-section" class="hidden">
+        <div class="paper-container">
+            <h1 class="romantic-title">Unlock the Message</h1>
+            
+            <div class="input-group">
+                <label for="code-input">Paste Encrypted Code</label>
+                <textarea id="code-input" placeholder="Paste the code here..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="key-input">Enter Secret Key</label>
+                <input type="text" id="key-input" placeholder="Secret Key...">
+            </div>
+
+            <button id="decrypt-btn" class="btn-paper">Decrypt</button>
+
+            <div class="result-area hidden" id="result-area">
+                <h2>Message Decrypted:</h2>
+                <p id="final-message"></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
